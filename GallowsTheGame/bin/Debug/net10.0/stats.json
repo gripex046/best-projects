@@ -1,0 +1,113 @@
+[
+  {
+    "Word": "fish",
+    "Won": true,
+    "Mistakes": 0,
+    "Time": 42.5570812,
+    "WrongLetters": []
+  },
+  {
+    "Word": "camera",
+    "Won": true,
+    "Mistakes": 1,
+    "Time": 82.7669493,
+    "WrongLetters": []
+  },
+  {
+    "Word": "anachronism",
+    "Won": false,
+    "Mistakes": 6,
+    "Time": 193.2583026,
+    "WrongLetters": [
+      "e",
+      "t"
+    ]
+  },
+  {
+    "Word": "penguin",
+    "Won": true,
+    "Mistakes": 3,
+    "Time": 61.9745304,
+    "WrongLetters": [
+      "w",
+      "v",
+      "y"
+    ]
+  },
+  {
+    "Word": "xylophone",
+    "Won": true,
+    "Mistakes": 3,
+    "Time": 154.0225133,
+    "WrongLetters": [
+      "v",
+      "k",
+      "a"
+    ]
+  },
+  {
+    "Word": "star",
+    "Won": true,
+    "Mistakes": 0,
+    "Time": 7.6647908,
+    "WrongLetters": []
+  },
+  {
+    "Word": "philosophy",
+    "Won": false,
+    "Mistakes": 6,
+    "Time": 15.4861784,
+    "WrongLetters": [
+      "w",
+      "b",
+      "d",
+      "q",
+      "z",
+      "v"
+    ]
+  },
+  {
+    "Word": "butterfly",
+    "Won": true,
+    "Mistakes": 2,
+    "Time": 22.0871226,
+    "WrongLetters": [
+      "a"
+    ]
+  },
+  {
+    "Word": "xylophone",
+    "Won": true,
+    "Mistakes": 3,
+    "Time": 36.0065203,
+    "WrongLetters": [
+      "v",
+      "s",
+      "c"
+    ]
+  },
+  {
+    "Word": "benevolent",
+    "Won": true,
+    "Mistakes": 0,
+    "Time": 41.4598227,
+    "WrongLetters": []
+  },
+  {
+    "Word": "train",
+    "Won": true,
+    "Mistakes": 0,
+    "Time": 4.3092397,
+    "WrongLetters": []
+  },
+  {
+    "Word": "ball",
+    "Won": true,
+    "Mistakes": 4,
+    "Time": 32.3953701,
+    "WrongLetters": [
+      "o",
+      "r"
+    ]
+  }
+]

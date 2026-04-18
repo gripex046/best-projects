@@ -1,0 +1,158 @@
+﻿using Spectre.Console;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace GallowsTheGame
+{
+    internal class Game
+    {
+        static void DrawHangman(int mistakes)
+        {
+            var hangman = new string[6];
+
+            hangman[0] = "  ┌───┐";
+            hangman[1] = "  │   │";
+            hangman[2] = mistakes > 0 ? "  O   │" : "      │";
+            hangman[3] = mistakes == 2 ? "  |   │" :
+                         mistakes == 3 ? " /|   │" :
+                         mistakes >= 4 ? " /|\\ │" : "      │";
+            hangman[4] = mistakes == 5 ? " /    │" :
+                         mistakes >= 6 ? " / \\ │" : "      │";
+            hangman[5] = "      │";
+
+            foreach (var line in hangman)
+                AnsiConsole.MarkupLine("[red]" + line + "[/]");
+        }
+
+
+
+        internal record WordPuzzle(string Word, string Hint);
+
+        static List<WordPuzzle> easyWords = new()
+        {
+            new WordPuzzle("cat", "A small pet that says meow"),
+            new WordPuzzle("dog", "A loyal pet"),
+            new WordPuzzle("sun", "Gives light during the day"),
+            new WordPuzzle("book", "You read it"),
+            new WordPuzzle("tree", "It has leaves and branches")
+        };
+
+        public static void StartGameEasy()
+        {
+            AnsiConsole.Status()
+                .Start("Starting Easy Game...", ctx =>
+                {
+                    System.Threading.Thread.Sleep(1000);
+                    AnsiConsole.MarkupLine("[green]Easy Game Started![/]");
+                });
+
+            var puzzle = easyWords[new Random().Next(easyWords.Count)];
+            PlayGame(puzzle);
+        }
+
+        static List<WordPuzzle> mediumWords = new()
+        {
+            new WordPuzzle("giraffe", "A tall animal with a long neck"),
+            new WordPuzzle("pyramid", "A famous structure in Egypt"),
+            new WordPuzzle("volcano", "An opening in the Earth's crust that can erupt"),
+            new WordPuzzle("dolphin", "A smart marine mammal"),
+            new WordPuzzle("astronaut", "A person who travels to space")
+        };
+
+        public static void StartGameMedium()
+        {
+            AnsiConsole.Status()
+                .Start("Starting Medium Game...", ctx =>
+                {
+                    System.Threading.Thread.Sleep(1000);
+                    AnsiConsole.MarkupLine("[green]Medium Game Started![/]");
+                });
+            var puzzle = mediumWords[new Random().Next(mediumWords.Count)];
+            PlayGame(puzzle);
+        }
+
+        static List<WordPuzzle> hardWords = new()
+        {
+            new WordPuzzle("quizzical", "Expressing puzzlement"),
+            new WordPuzzle("xylophone", "A musical instrument with wooden bars"),
+            new WordPuzzle("mnemonic", "A device to aid memory"),
+            new WordPuzzle("zephyr", "A gentle breeze"),
+            new WordPuzzle("juxtaposition", "The act of placing things side by side for comparison")
+        };
+
+        public static void StartGameHard()
+        {
+            AnsiConsole.Status()
+                .Start("Starting Hard Game...", ctx =>
+                {
+                    System.Threading.Thread.Sleep(1000);
+                    AnsiConsole.MarkupLine("[green]Hard Game Started![/]");
+                });
+            var puzzle = hardWords[new Random().Next(hardWords.Count)];
+            PlayGame(puzzle);
+        }
+        static void PlayGame(WordPuzzle puzzle)
+        {
+            string word = puzzle.Word.ToLower();
+            string hint = puzzle.Hint;
+
+            char[] guessedWord = word.Select(c => '_').ToArray();
+            List<char> wrongLetters = new();
+            int mistakes = 0;
+            int maxMistakes = HangmanPics.Length - 1;
+
+            while (mistakes < maxMistakes && new string(guessedWord) != word)
+            {
+                Console.Clear();
+
+                AnsiConsole.MarkupLine(HangmanPics[mistakes]);
+
+                AnsiConsole.MarkupLine($"Hint: [yellow]{hint}[/]");
+
+                AnsiConsole.MarkupLine($"Word: [cyan]{string.Join(" ", guessedWord)}[/]");
+
+                AnsiConsole.MarkupLine($"Wrong letters: [red]{string.Join(", ", wrongLetters)}[/]");
+
+                var input = AnsiConsole.Prompt(
+                    new TextPrompt<string>("Enter a letter:")
+                        .Validate(c => c.Length == 1 ? ValidationResult.Success() : ValidationResult.Error("[red]Please enter only one letter[/]"))
+                );
+
+                char letter = char.ToLower(input[0]);
+
+                if (guessedWord.Contains(letter) || wrongLetters.Contains(letter))
+                {
+                    AnsiConsole.MarkupLine("[red]You already guessed that letter[/]");
+                    System.Threading.Thread.Sleep(1000);
+                    continue;
+                }
+
+                if (word.Contains(letter))
+                {
+                    for (int i = 0; i < word.Length; i++)
+                        if (word[i] == letter)
+                            guessedWord[i] = letter;
+
+                    AnsiConsole.MarkupLine("[green]Correct![/]");
+                }
+                else
+                {
+                    wrongLetters.Add(letter);
+                    mistakes++;
+                    AnsiConsole.MarkupLine("[red]Wrong![/]");
+                }
+
+                System.Threading.Thread.Sleep(1000);
+            }
+
+            Console.Clear();
+            AnsiConsole.MarkupLine(HangmanPics[mistakes]);
+
+            if (new string(guessedWord) == word)
+                AnsiConsole.MarkupLine("[bold green]You won![/]");
+            else
+                AnsiConsole.MarkupLine($"[bold red]You lost! The word was:[/] [yellow]{word}[/]");
+        }
+    }
+}

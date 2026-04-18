@@ -1,0 +1,100 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\User\\Documents\\GitHub\\CSharp_HomeWorks\\codes\\2026\\HomeWork16_03_2026\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{0AFF1819-13B3-4F92-BA20-3E4F91588440}|HomeWork16_03_2026.csproj|c:\\users\\user\\documents\\github\\csharp_homeworks\\codes\\2026\\homework16_03_2026\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0AFF1819-13B3-4F92-BA20-3E4F91588440}|HomeWork16_03_2026.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AFF1819-13B3-4F92-BA20-3E4F91588440}|HomeWork16_03_2026.csproj|c:\\users\\user\\documents\\github\\csharp_homeworks\\codes\\2026\\homework16_03_2026\\laptop.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0AFF1819-13B3-4F92-BA20-3E4F91588440}|HomeWork16_03_2026.csproj|solutionrelative:laptop.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AFF1819-13B3-4F92-BA20-3E4F91588440}|HomeWork16_03_2026.csproj|c:\\users\\user\\documents\\github\\csharp_homeworks\\codes\\2026\\homework16_03_2026\\firm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0AFF1819-13B3-4F92-BA20-3E4F91588440}|HomeWork16_03_2026.csproj|solutionrelative:firm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AFF1819-13B3-4F92-BA20-3E4F91588440}|HomeWork16_03_2026.csproj|c:\\users\\user\\documents\\github\\csharp_homeworks\\codes\\2026\\homework16_03_2026\\employee.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0AFF1819-13B3-4F92-BA20-3E4F91588440}|HomeWork16_03_2026.csproj|solutionrelative:employee.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 6,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Laptop.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\CSharp_HomeWorks\\codes\\2026\\HomeWork16_03_2026\\Laptop.cs",
+              "RelativeDocumentMoniker": "Laptop.cs",
+              "ToolTip": "C:\\Users\\User\\Documents\\GitHub\\CSharp_HomeWorks\\codes\\2026\\HomeWork16_03_2026\\Laptop.cs",
+              "RelativeToolTip": "Laptop.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T21:06:57.672Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Employee.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\CSharp_HomeWorks\\codes\\2026\\HomeWork16_03_2026\\Employee.cs",
+              "RelativeDocumentMoniker": "Employee.cs",
+              "ToolTip": "C:\\Users\\User\\Documents\\GitHub\\CSharp_HomeWorks\\codes\\2026\\HomeWork16_03_2026\\Employee.cs",
+              "RelativeToolTip": "Employee.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T20:55:26.246Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Firm.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\CSharp_HomeWorks\\codes\\2026\\HomeWork16_03_2026\\Firm.cs",
+              "RelativeDocumentMoniker": "Firm.cs",
+              "ToolTip": "C:\\Users\\User\\Documents\\GitHub\\CSharp_HomeWorks\\codes\\2026\\HomeWork16_03_2026\\Firm.cs",
+              "RelativeToolTip": "Firm.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T20:22:07.689Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\CSharp_HomeWorks\\codes\\2026\\HomeWork16_03_2026\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\User\\Documents\\GitHub\\CSharp_HomeWorks\\codes\\2026\\HomeWork16_03_2026\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAMEAAAAAAAAAAAAgwNYAAABBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T20:20:30.744Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

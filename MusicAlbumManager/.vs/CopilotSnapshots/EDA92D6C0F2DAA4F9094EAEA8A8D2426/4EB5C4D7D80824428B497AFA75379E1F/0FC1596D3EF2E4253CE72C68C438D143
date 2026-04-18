@@ -1,0 +1,15 @@
+﻿using Spectre.Console;
+
+namespace HomeWork25_03_2026
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            var name = AnsiConsole.Prompt(new TextPrompt<string>("Enter your name:"));
+            var CharClass = AnsiConsole.Prompt(new SelectionPrompt<string>()
+                .Title("Select your character class:")
+                .AddChoices(new[] { "Warrior", "Mage", "Rogue" }));
+        }
+    }
+}

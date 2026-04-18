@@ -1,0 +1,575 @@
+﻿using Spectre.Console;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Security.Cryptography.X509Certificates;
+using System.Text;
+using System.Text.Json;
+
+namespace GallowsTheGame
+{
+    internal class Game
+    {
+        internal record WordPuzzle(string Word, string Hint);
+
+        private static readonly Random rng = new Random();
+
+        private static readonly List<WordPuzzle> defaultEasyWords = new()
+        {
+            new WordPuzzle("cat","Small pet"),
+            new WordPuzzle("dog","Loyal pet"),
+            new WordPuzzle("sun","Day star"),
+            new WordPuzzle("book","You read it"),
+            new WordPuzzle("tree","Has leaves"),
+            new WordPuzzle("pen","Used to write"),
+            new WordPuzzle("cup","Holds a drink"),
+            new WordPuzzle("fish","Lives in water"),
+            new WordPuzzle("ball","Round toy"),
+            new WordPuzzle("car","Four-wheeled vehicle"),
+            new WordPuzzle("bird","Has wings"),
+            new WordPuzzle("milk","White drink"),
+            new WordPuzzle("star","Shines at night"),
+            new WordPuzzle("shoe","Worn on foot"),
+            new WordPuzzle("hat","Worn on head"),
+            new WordPuzzle("house","Place to live"),
+            new WordPuzzle("doll","Toy figure"),
+            new WordPuzzle("clock","Shows time"),
+            new WordPuzzle("door","Opens to enter"),
+            new WordPuzzle("apple","Round fruit"),
+            new WordPuzzle("pear","Juicy fruit"),
+            new WordPuzzle("banana","Yellow fruit"),
+            new WordPuzzle("chair","Sit on it"),
+            new WordPuzzle("table","Flat surface"),
+            new WordPuzzle("key","Opens locks"),
+            new WordPuzzle("glass","Transparent cup"),
+            new WordPuzzle("plate","Holds food"),
+            new WordPuzzle("bed","Sleep on it"),
+            new WordPuzzle("soap","For cleaning"),
+            new WordPuzzle("water","Essential drink"),
+            new WordPuzzle("road","Paved path"),
+            new WordPuzzle("leaf","From a plant"),
+            new WordPuzzle("egg","Laid by birds"),
+            new WordPuzzle("grass","Covers ground"),
+            new WordPuzzle("fork","Eating tool"),
+            new WordPuzzle("knife","Cutting tool"),
+            new WordPuzzle("spoon","Eating utensil"),
+            new WordPuzzle("pencil","Write or draw"),
+            new WordPuzzle("map","Shows places"),
+            new WordPuzzle("train","Rails transport"),
+            new WordPuzzle("bus","Public transport"),
+            new WordPuzzle("bike","Two-wheeled vehicle"),
+            new WordPuzzle("boat","Water transport"),
+            new WordPuzzle("river","Flowing water"),
+            new WordPuzzle("lamp","Provides light"),
+            new WordPuzzle("plant","Living organism"),
+            new WordPuzzle("shirt","Clothing top"),
+            new WordPuzzle("pants","Clothing bottom"),
+            new WordPuzzle("coat","Warm outerwear"),
+            new WordPuzzle("watch","Worn timepiece"),
+            new WordPuzzle("phone","Communication device"),
+            new WordPuzzle("window","Opens to outside"),
+            new WordPuzzle("wall","Vertical barrier"),
+            new WordPuzzle("roof","Top of building"),
+            new WordPuzzle("garden","Outdoor plants"),
+            new WordPuzzle("kitchen","Place to cook"),
+            new WordPuzzle("school","Place to learn"),
+            new WordPuzzle("teacher","Shows lessons"),
+            new WordPuzzle("student","Learner"),
+            new WordPuzzle("class","Group learning"),
+            new WordPuzzle("cake","Sweet baked"),
+            new WordPuzzle("bread","Baked staple"),
+            new WordPuzzle("cheese","Dairy food"),
+            new WordPuzzle("fruit","Edible plant"),
+            new WordPuzzle("vegetable","Healthy food"),
+            new WordPuzzle("market","Place to buy"),
+            new WordPuzzle("store","Place to shop"),
+            new WordPuzzle("money","Used to buy"),
+            new WordPuzzle("wallet","Holds money"),
+            new WordPuzzle("ticket","Entry pass"),
+            new WordPuzzle("parade","Public celebration"),
+            new WordPuzzle("party","Social gathering"),
+            new WordPuzzle("music","Sound art"),
+            new WordPuzzle("movie","Film"),
+            new WordPuzzle("cookie","Small sweet"),
+            new WordPuzzle("candy","Sweet treat"),
+            new WordPuzzle("smile","Happy face"),
+            new WordPuzzle("friend","Close person"),
+            new WordPuzzle("family","Related people"),
+            new WordPuzzle("baby","Very young child"),
+            new WordPuzzle("parent","Mother or father"),
+            new WordPuzzle("doctor","Medical worker"),
+            new WordPuzzle("nurse","Caregiver"),
+            new WordPuzzle("hospital","Healthcare place"),
+            new WordPuzzle("dentist","Tooth doctor"),
+            new WordPuzzle("police","Law enforcers"),
+            new WordPuzzle("fireman","Fights fires"),
+            new WordPuzzle("artist","Creates art"),
+            new WordPuzzle("singer","Sings songs"),
+            new WordPuzzle("actor","Performs roles"),
+            new WordPuzzle("writer","Writes stories"),
+            new WordPuzzle("painter","Paints pictures"),
+            new WordPuzzle("farmer","Grows crops"),
+            new WordPuzzle("baker","Bakes bread"),
+            new WordPuzzle("driver","Operates vehicles"),
+            new WordPuzzle("pilot","Flies planes"),
+            new WordPuzzle("sailor","Works at sea"),
+            new WordPuzzle("judge","Makes legal rulings"),
+            new WordPuzzle("lawyer","Legal advisor")
+        };
+
+        private static readonly List<WordPuzzle> defaultMediumWords = new()
+        {
+            new WordPuzzle("giraffe","Tall spotted mammal"),
+            new WordPuzzle("pyramid","Ancient triangular tomb"),
+            new WordPuzzle("volcano","Erupting mountain"),
+            new WordPuzzle("dolphin","Smart marine mammal"),
+            new WordPuzzle("astronaut","Space traveler"),
+            new WordPuzzle("diamond","Hard gemstone"),
+            new WordPuzzle("sphinx","Mythical Egyptian statue"),
+            new WordPuzzle("telescope","Used to see stars"),
+            new WordPuzzle("mountain","High landform"),
+            new WordPuzzle("desert","Dry sandy area"),
+            new WordPuzzle("cactus","Spiky desert plant"),
+            new WordPuzzle("butterfly","Colorful insect"),
+            new WordPuzzle("penguin","Flightless bird"),
+            new WordPuzzle("balloon","Inflatable object"),
+            new WordPuzzle("camera","Takes photos"),
+            new WordPuzzle("orchard","Fruit tree grove"),
+            new WordPuzzle("library","Books collection"),
+            new WordPuzzle("airport","Place for planes"),
+            new WordPuzzle("concert","Live music event"),
+            new WordPuzzle("harbor","Safe ship port"),
+            new WordPuzzle("island","Land surrounded by water"),
+            new WordPuzzle("journal","Personal record"),
+            new WordPuzzle("justice","Fair treatment"),
+            new WordPuzzle("theater","Stage performances"),
+            new WordPuzzle("festival","Public celebration"),
+            new WordPuzzle("biology","Study of life"),
+            new WordPuzzle("chemistry","Study of matter"),
+            new WordPuzzle("physics","Study of nature"),
+            new WordPuzzle("history","Past events"),
+            new WordPuzzle("geography","Study of places"),
+            new WordPuzzle("animal","Living creature"),
+            new WordPuzzle("galaxy","Many stars together"),
+            new WordPuzzle("museum","Displays artifacts"),
+            new WordPuzzle("ocean","Large salt water"),
+            new WordPuzzle("canyon","Deep valley"),
+            new WordPuzzle("castle","Fortified residence"),
+            new WordPuzzle("factory","Manufacturing place"),
+            new WordPuzzle("stadium","Sports arena"),
+            new WordPuzzle("college","Higher education"),
+            new WordPuzzle("lecture","Educational talk"),
+            new WordPuzzle("recipe","Cooking instructions"),
+            new WordPuzzle("garlic","Aromatic bulb"),
+            new WordPuzzle("thunder","Loud storm sound"),
+            new WordPuzzle("rainbow","Colored arc in sky"),
+            new WordPuzzle("monument","Commemorative structure"),
+            new WordPuzzle("embassy","Diplomatic office"),
+            new WordPuzzle("village","Small settlement"),
+            new WordPuzzle("capital","Main city"),
+            new WordPuzzle("climate","Long-term weather"),
+            new WordPuzzle("species","Type of organism"),
+            new WordPuzzle("heritage","Cultural legacy"),
+            new WordPuzzle("culture","Shared traditions"),
+            new WordPuzzle("economy","Money system"),
+            new WordPuzzle("politics","Governance affairs"),
+            new WordPuzzle("science","Systematic study"),
+            new WordPuzzle("program","Set of instructions"),
+            new WordPuzzle("digital","Related to computers"),
+            new WordPuzzle("install","Set up software"),
+            new WordPuzzle("virtual","Not physical"),
+            new WordPuzzle("machine","Mechanical device"),
+            new WordPuzzle("network","Connected systems"),
+            new WordPuzzle("server","Provides services"),
+            new WordPuzzle("client","Consumes services"),
+            new WordPuzzle("package","Bundled items"),
+            new WordPuzzle("battery","Power source"),
+            new WordPuzzle("monitor","Displays output"),
+            new WordPuzzle("printer","Prints documents"),
+            new WordPuzzle("scanner","Converts paper to image"),
+            new WordPuzzle("textbook","Educational book"),
+            new WordPuzzle("tutorial","Step-by-step guide"),
+            new WordPuzzle("journey","Long trip"),
+            new WordPuzzle("bicycle","Human-powered vehicle"),
+            new WordPuzzle("elevator","Vertical transport"),
+            new WordPuzzle("sweater","Warm clothing"),
+            new WordPuzzle("blanket","Keeps you warm"),
+            new WordPuzzle("scissors","Cutting tool"),
+            new WordPuzzle("markers","Colorful pens"),
+            new WordPuzzle("drawing","Pictorial art"),
+            new WordPuzzle("portrait","Person painting"),
+            new WordPuzzle("sculptor","Makes sculptures"),
+            new WordPuzzle("ceremony","Formal event"),
+            new WordPuzzle("traffic","Vehicle flow"),
+            new WordPuzzle("nutrition","Food science"),
+            new WordPuzzle("medicine","Health treatments"),
+            new WordPuzzle("therapy","Health recovery"),
+            new WordPuzzle("finance","Money management"),
+            new WordPuzzle("venture","Business project"),
+            new WordPuzzle("pitcher","Throws in baseball"),
+            new WordPuzzle("catcher","Receives the ball"),
+            new WordPuzzle("coach","Sports instructor"),
+            new WordPuzzle("trainer","Teaches skills"),
+            new WordPuzzle("campus","College grounds"),
+            new WordPuzzle("seminar","Small class"),
+            new WordPuzzle("workshop","Practical training"),
+            new WordPuzzle("conference","Large meeting"),
+            new WordPuzzle("committee","Group decision makers"),
+            new WordPuzzle("delegate","Representative"),
+            new WordPuzzle("passport","Travel ID"),
+            new WordPuzzle("currency","Nation money")
+        };
+
+        private static readonly List<WordPuzzle> defaultHardWords = new()
+        {
+            new WordPuzzle("quizzical","Showing puzzlement"),
+            new WordPuzzle("xylophone","Wooden-bar instrument"),
+            new WordPuzzle("mnemonic","Memory aid"),
+            new WordPuzzle("juxtaposition","Side-by-side placement"),
+            new WordPuzzle("zephyr","Gentle breeze"),
+            new WordPuzzle("labyrinth","Complex maze"),
+            new WordPuzzle("anachronism","Out of time"),
+            new WordPuzzle("cryptography","Code-writing art"),
+            new WordPuzzle("photosynthesis","Plant food process"),
+            new WordPuzzle("onomatopoeia","Sound-imitating word"),
+            new WordPuzzle("kaleidoscope","Pattern-making tube"),
+            new WordPuzzle("philosophy","Study of wisdom"),
+            new WordPuzzle("ephemeral","Short-lived"),
+            new WordPuzzle("idiosyncrasy","Peculiar trait"),
+            new WordPuzzle("perspicacious","Very insightful"),
+            new WordPuzzle("ubiquitous","Found everywhere"),
+            new WordPuzzle("quintessential","Most typical"),
+            new WordPuzzle("serendipity","Happy discovery"),
+            new WordPuzzle("antidisestablishmentarianism","Political movement"),
+            new WordPuzzle("soliloquy","Alone speech"),
+            new WordPuzzle("paradigm","Typical example"),
+            new WordPuzzle("metamorphosis","Transformation process"),
+            new WordPuzzle("dichotomy","Two-part division"),
+            new WordPuzzle("existential","Related to existence"),
+            new WordPuzzle("bureaucracy","Administrative system"),
+            new WordPuzzle("connoisseur","Expert judge"),
+            new WordPuzzle("amalgamation","Combination"),
+            new WordPuzzle("benevolent","Kind-hearted"),
+            new WordPuzzle("clandestine","Secretive"),
+            new WordPuzzle("deleterious","Harmful"),
+            new WordPuzzle("euphemism","Mild expression"),
+            new WordPuzzle("fastidious","Very attentive"),
+            new WordPuzzle("gregarious","Sociable"),
+            new WordPuzzle("hegemony","Dominant control"),
+            new WordPuzzle("illustrious","Famous and respected"),
+            new WordPuzzle("kinetic","Related to motion"),
+            new WordPuzzle("lexicography","Dictionary-making"),
+            new WordPuzzle("meretricious","Glaringly attractive"),
+            new WordPuzzle("nefarious","Wicked"),
+            new WordPuzzle("obfuscation","Making unclear"),
+            new WordPuzzle("pragmatic","Practical"),
+            new WordPuzzle("quiescent","Temporarily inactive"),
+            new WordPuzzle("reticent","Reserved"),
+            new WordPuzzle("sagacious","Wise"),
+            new WordPuzzle("tantamount","Equivalent to"),
+            new WordPuzzle("vicissitude","Change of circumstances"),
+            new WordPuzzle("winsome","Charming"),
+            new WordPuzzle("xenophobia","Fear of foreigners"),
+            new WordPuzzle("yearn","Long deeply"),
+            new WordPuzzle("zealotry","Fanatical devotion"),
+            new WordPuzzle("abstruse","Difficult to understand"),
+            new WordPuzzle("belligerent","Hostile"),
+            new WordPuzzle("cacophony","Harsh mixture of sound"),
+            new WordPuzzle("debacle","Complete failure"),
+            new WordPuzzle("eloquent","Expressive speech"),
+            new WordPuzzle("fallacious","Based on error"),
+            new WordPuzzle("grandiloquent","Pompous in language"),
+            new WordPuzzle("hubris","Excessive pride"),
+            new WordPuzzle("iconoclast","Breaks traditions"),
+            new WordPuzzle("jurisprudence","Study of law"),
+            new WordPuzzle("kleptocracy","Rule by thieves"),
+            new WordPuzzle("logistics","Organization of operations"),
+            new WordPuzzle("mellifluous","Sweet-sounding"),
+            new WordPuzzle("nonplussed","Baffled"),
+            new WordPuzzle("obsequious","Excessively servile"),
+            new WordPuzzle("palliate","Make less severe"),
+            new WordPuzzle("quandary","State of doubt"),
+            new WordPuzzle("recalcitrant","Stubbornly resistant"),
+            new WordPuzzle("sanctimonious","Praying moral superiority"),
+            new WordPuzzle("temerity","Rash boldness"),
+            new WordPuzzle("truncate","Shorten by cutting"),
+            new WordPuzzle("ulterior","Hidden motive"),
+            new WordPuzzle("wanton","Deliberately malicious"),
+            new WordPuzzle("xenial","Hospitable to guests"),
+            new WordPuzzle("yonder","Over there"),
+            new WordPuzzle("zephyrine","Like a light breeze"),
+            new WordPuzzle("abnegation","Self-denial"),
+            new WordPuzzle("bellwether","Indicator of trend"),
+            new WordPuzzle("capitulate","Surrender"),
+            new WordPuzzle("demagogue","Rouses popular passions"),
+            new WordPuzzle("esoteric","Understood by few"),
+            new WordPuzzle("fractious","Irritable or quarrelsome"),
+            new WordPuzzle("garrulous","Excessively talkative"),
+            new WordPuzzle("hubristic","Marked by arrogance"),
+            new WordPuzzle("intransigent","Refusing compromise"),
+            new WordPuzzle("jejune","Dull or uninteresting"),
+            new WordPuzzle("kismet","Fate"),
+            new WordPuzzle("legerdemain","Sleight of hand"),
+            new WordPuzzle("munificent","Very generous"),
+            new WordPuzzle("neologism","Newly coined word"),
+            new WordPuzzle("obdurate","Stubbornly unyielding"),
+            new WordPuzzle("palimpsest","Layered manuscript"),
+            new WordPuzzle("quixotic","Unrealistically idealistic"),
+            new WordPuzzle("reprobate","Morally unprincipled person"),
+            new WordPuzzle("saccharine","Excessively sweet"),
+            new WordPuzzle("tenebrous","Dark and shadowy"),
+            new WordPuzzle("umbrageous","Easily offended"),
+            new WordPuzzle("vociferous","Loud and forceful"),
+            new WordPuzzle("winsomeness","Charming quality"),
+            new WordPuzzle("xylophilous","Loving wood or forests"),
+            new WordPuzzle("yokelish","Characteristic of country folk"),
+            new WordPuzzle("zealotry","Fanatical zeal")
+        };
+
+        static void DrawHangman(int mistakes)
+        {
+            var hangman = new string[6];
+
+            hangman[0] = "  ┌───┐";
+            hangman[1] = "  │   │";
+            hangman[2] = mistakes > 0 ? "  O   │" : "      │";
+            hangman[3] = mistakes == 2 ? "  |   │" :
+                         mistakes == 3 ? " /|   │" :
+                         mistakes >= 4 ? " /|\\ │" : "      │";
+            hangman[4] = mistakes == 5 ? " /    │" :
+                         mistakes >= 6 ? " / \\ │" : "      │";
+            hangman[5] = "      │";
+
+            foreach (var line in hangman)
+                AnsiConsole.MarkupLine("[red]" + line + "[/]");
+        }
+
+        static string GetFilePath(string difficulty) => difficulty.ToLower() switch
+        {
+            "easy" => "easy_words.txt",
+            "medium" => "medium_words.txt",
+            "hard" => "hard_words.txt",
+            _ => "easy_words.txt"
+        };
+
+        public static void SaveWordsToFile(List<WordPuzzle> words, string difficulty)
+        {
+            string filePath = GetFilePath(difficulty);
+            var lines = words.Select(w => Convert.ToBase64String(Encoding.UTF8.GetBytes(w.Word + "|" + w.Hint)));
+            File.WriteAllLines(filePath, lines);
+        }
+
+        public static List<WordPuzzle> LoadWordsFromFile(string difficulty)
+        {
+            string filePath = GetFilePath(difficulty);
+            var list = new List<WordPuzzle>();
+            if (!File.Exists(filePath)) return list;
+
+            foreach (var line in File.ReadAllLines(filePath))
+            {
+                try
+                {
+                    string decoded = Encoding.UTF8.GetString(Convert.FromBase64String(line));
+                    var parts = decoded.Split('|');
+                    if (parts.Length == 2)
+                        list.Add(new WordPuzzle(parts[0], parts[1]));
+                }
+                catch { }
+            }
+            return list;
+        }
+
+        public static void AddWordToFile(string word, string hint, string difficulty)
+        {
+            string filePath = GetFilePath(difficulty);
+            string line = Convert.ToBase64String(Encoding.UTF8.GetBytes(word + "|" + hint));
+            File.AppendAllLines(filePath, new[] { line });
+        }
+
+        public static void StartGame(string difficulty)
+        {
+            var words = LoadWordsFromFile(difficulty);
+            if (words.Count == 0)
+            {
+                words = difficulty.ToLower() switch
+                {
+                    "easy" => new List<WordPuzzle>
+                    {
+                        new WordPuzzle("cat","A small pet that says meow"),
+                        new WordPuzzle("dog","A loyal pet"),
+                        new WordPuzzle("sun","Gives light during the day"),
+                        new WordPuzzle("book","You read it to learn new things"),
+                        new WordPuzzle("tree","It has leaves and branches"),
+                        new WordPuzzle("pen","You write with it"),
+                        new WordPuzzle("cup","You drink from it"),
+                        new WordPuzzle("fish","Lives in water"),
+                        new WordPuzzle("ball","You can throw or kick it"),
+                        new WordPuzzle("car","A vehicle with four wheels"),
+                        new WordPuzzle("bird","It flies in the sky"),
+                        new WordPuzzle("milk","White drink from cows"),
+                        new WordPuzzle("star","Shines in the night sky"),
+                        new WordPuzzle("shoe","You wear it on your feet"),
+                        new WordPuzzle("hat","You wear it on your head")
+                    },
+                    "medium" => new List<WordPuzzle>
+                    {
+                        new WordPuzzle("giraffe","A tall animal with a long neck"),
+                        new WordPuzzle("pyramid","A famous structure in Egypt"),
+                        new WordPuzzle("volcano","An opening in the Earth's crust that can erupt"),
+                        new WordPuzzle("dolphin","A smart marine mammal"),
+                        new WordPuzzle("astronaut","A person who travels to space"),
+                        new WordPuzzle("diamond","A precious gemstone"),
+                        new WordPuzzle("sphinx","A mythical creature with lion's body"),
+                        new WordPuzzle("telescope","Used to look at stars"),
+                        new WordPuzzle("mountain","A high elevation of land"),
+                        new WordPuzzle("desert","A dry sandy area"),
+                        new WordPuzzle("cactus","A plant that stores water"),
+                        new WordPuzzle("butterfly","Insect with colorful wings"),
+                        new WordPuzzle("penguin","A bird that cannot fly"),
+                        new WordPuzzle("balloon","Filled with air or gas"),
+                        new WordPuzzle("camera","Used to take photos")
+                    },
+                    "hard" => new List<WordPuzzle>
+                    {
+                        new WordPuzzle("quizzical","Expressing puzzlement"),
+                        new WordPuzzle("xylophone","A musical instrument with wooden bars"),
+                        new WordPuzzle("mnemonic","A device to aid memory"),
+                        new WordPuzzle("juxtaposition","Placing things side by side for comparison"),
+                        new WordPuzzle("zephyr","A gentle breeze"),
+                        new WordPuzzle("labyrinth","A complicated maze"),
+                        new WordPuzzle("anachronism","Something out of its proper time"),
+                        new WordPuzzle("cryptography","The art of writing secret codes"),
+                        new WordPuzzle("photosynthesis","Process by which plants make food"),
+                        new WordPuzzle("onomatopoeia","Words that imitate sounds"),
+                        new WordPuzzle("kaleidoscope","A tube with mirrors creating patterns"),
+                        new WordPuzzle("philosophy","Study of fundamental nature of knowledge"),
+                        new WordPuzzle("ephemeral","Lasting for a very short time"),
+                        new WordPuzzle("idiosyncrasy","A peculiar trait of a person"),
+                        new WordPuzzle("perspicacious","Having keen insight")
+                    },
+                    _ => new List<WordPuzzle>()
+                };
+                SaveWordsToFile(words, difficulty);
+            }
+
+            var puzzle = words[rng.Next(words.Count)];
+            PlayGame(puzzle);
+        }
+
+        static void PlayGame(WordPuzzle puzzle)
+        {
+            string word = puzzle.Word.ToLower();
+            string hint = puzzle.Hint;
+
+            char[] guessedWord = word.Select(c => '_').ToArray();
+            List<char> wrongLetters = new();
+            int mistakes = 0;
+            int maxMistakes = 6;
+
+            Stopwatch stopwatch = new Stopwatch();
+            stopwatch.Start();
+
+            while (mistakes < maxMistakes && new string(guessedWord) != word)
+            {
+                Console.Clear();
+                DrawHangman(mistakes);
+
+                AnsiConsole.MarkupLine($"Hint: [yellow]{hint}[/]");
+                AnsiConsole.MarkupLine($"Word: [cyan]{string.Join(" ", guessedWord)}[/]");
+                AnsiConsole.MarkupLine($"Wrong letters: [red]{string.Join(", ", wrongLetters)}[/]");
+
+                var input = AnsiConsole.Prompt(
+                    new TextPrompt<string>("Enter a letter or guess the full word:")
+                        .Validate(c => !string.IsNullOrWhiteSpace(c) ? ValidationResult.Success() : ValidationResult.Error("[red]Please enter something[/]"))
+                );
+
+                input = input.ToLower().Trim();
+
+                if (input.Length == 1)
+                {
+                    char letter = input[0];
+
+                    if (guessedWord.Contains(letter) || wrongLetters.Contains(letter))
+                    {
+                        AnsiConsole.MarkupLine("[red]You already guessed that letter[/]");
+                        System.Threading.Thread.Sleep(1000);
+                        continue;
+                    }
+
+                    if (word.Contains(letter))
+                    {
+                        for (int i = 0; i < word.Length; i++)
+                            if (word[i] == letter)
+                                guessedWord[i] = letter;
+
+                        AnsiConsole.MarkupLine("[green]Correct![/]");
+                    }
+                    else
+                    {
+                        wrongLetters.Add(letter);
+                        mistakes++;
+                        AnsiConsole.MarkupLine("[red]Wrong![/]");
+                    }
+                }
+                else
+                {
+                    if (input == word)
+                    {
+                        guessedWord = word.ToCharArray();
+                        break;
+                    }
+                    else
+                    {
+                        mistakes++;
+                        AnsiConsole.MarkupLine("[red]Wrong word![/]");
+                    }
+                }
+
+                System.Threading.Thread.Sleep(1000);
+            }
+
+            stopwatch.Stop();
+            Console.Clear();
+            DrawHangman(mistakes);
+
+            AnsiConsole.MarkupLine(new string('-', 40));
+            AnsiConsole.MarkupLine($"Word: [yellow]{word}[/]");
+            AnsiConsole.MarkupLine($"Time: [green]{stopwatch.Elapsed.TotalSeconds:F1}[/] seconds");
+            AnsiConsole.MarkupLine($"Mistakes: [red]{mistakes}[/] of {maxMistakes}");
+            AnsiConsole.MarkupLine($"Wrong letters: [red]{string.Join(", ", wrongLetters)}[/]");
+
+            if (new string(guessedWord) == word)
+                AnsiConsole.MarkupLine("[bold green]You won![/]");
+            else
+                AnsiConsole.MarkupLine("[bold red]You lost![/]");
+            AnsiConsole.MarkupLine(new string('-', 40));
+
+            SaveStats(word, new string(guessedWord) == word, mistakes, stopwatch.Elapsed.TotalSeconds, wrongLetters);
+
+        }
+        public static void SaveStats(string word, bool won, int mistakes, double time, List<char> wrongLetters)
+        {
+            string statsFile = "stats.json";
+            var stat = new
+            {
+                Word = word,
+                Won = won,
+                Mistakes = mistakes,
+                Time = time,
+                WrongLetters = wrongLetters
+            };
+
+            var stats = new List<object>();
+            if (File.Exists(statsFile))
+            {
+                string json = File.ReadAllText(statsFile);
+                stats = JsonSerializer.Deserialize<List<object>>(json) ?? new List<object>();
+            }
+
+            stats.Add(stat);
+            File.WriteAllText(statsFile, JsonSerializer.Serialize(stats, new JsonSerializerOptions { WriteIndented = true }));
+        }
+    }
+}
